@@ -1,0 +1,7 @@
+metric,value
+Accounts,"30,000"
+Default rate,22.1%
+Gini (hold-out),0.49
+KS,0.40
+Expected / realized loss (NT$m),75.8 / 80.1
+Severe stress loss,+50%

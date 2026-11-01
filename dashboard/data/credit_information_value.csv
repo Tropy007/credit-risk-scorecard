@@ -1,0 +1,9 @@
+Feature,Information value,Status
+1. Pay status latest,0.894,in scorecard
+2. Months delinquent,0.891,in scorecard
+3. Max delinquency,0.779,in scorecard
+4. Credit limit,0.174,in scorecard
+5. Avg utilization (dropped),0.061,dropped: overlaps other features (wrong sign)
+6. Payment ratio (dropped),0.056,dropped: overlaps other features (wrong sign)
+7. Balance trend,0.048,in scorecard
+8. Utilization,0.039,in scorecard

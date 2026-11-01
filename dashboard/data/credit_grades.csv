@@ -1,0 +1,6 @@
+Grade,Accounts,Default rate,Average PD,Expected loss (NT$ m)
+Grade A,1712,0.1005,0.0888,11.5
+Grade B,1549,0.1026,0.1049,6.2
+Grade C,1656,0.1214,0.1243,6.8
+Grade D,2306,0.2186,0.1985,9.6
+Grade E,1777,0.5374,0.5562,41.7

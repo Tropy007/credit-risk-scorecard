@@ -40,6 +40,14 @@ Scaled so that 600 points equals 50:1 good:bad odds and every 20 points doubles 
 | Balance trend (6 months) | 0.05 |
 | Utilization | 0.04 |
 
+## Interactive dashboard
+
+[![Tableau dashboard](images/tableau_dashboard.jpg)](https://public.tableau.com/app/profile/oluwatoyin.akadiri6432/viz/Credit_Risk_Scorecard_Dashboard/CreditRiskScorecard)
+
+**[Open the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/oluwatoyin.akadiri6432/viz/Credit_Risk_Scorecard_Dashboard/CreditRiskScorecard)**
+
+The packaged workbook is [`dashboard/Credit_Risk_Scorecard_Dashboard.twbx`](dashboard/Credit_Risk_Scorecard_Dashboard.twbx). [`dashboard/export_dashboard_data.py`](dashboard/export_dashboard_data.py) rebuilds the dashboard tables in `dashboard/data/` from this project's data and code.
+
 ## Repository structure
 ```
 ├── data/credit_card_default.csv      # UCI data converted from .xls to .csv

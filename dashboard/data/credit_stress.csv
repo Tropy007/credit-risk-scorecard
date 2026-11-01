@@ -1,0 +1,4 @@
+Scenario,Expected loss (NT$ m),Average PD
+1. Baseline,75.8,0.2185
+2. Adverse,89.8,0.2336
+3. Severe,113.5,0.2566
