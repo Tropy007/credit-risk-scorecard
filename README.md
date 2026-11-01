@@ -48,6 +48,12 @@ Scaled so that 600 points equals 50:1 good:bad odds and every 20 points doubles 
 
 The packaged workbook is [`dashboard/Credit_Risk_Scorecard_Dashboard.twbx`](dashboard/Credit_Risk_Scorecard_Dashboard.twbx). [`dashboard/export_dashboard_data.py`](dashboard/export_dashboard_data.py) rebuilds the dashboard tables in `dashboard/data/` from this project's data and code.
 
+### Power BI version
+
+![Power BI report](images/powerbi_report.jpg)
+
+The same analysis rebuilt in the Power BI service on its own semantic model: DAX measures for the Grade E vs Grade A default ratio, total expected loss, and the severe-stress loss uplift, plus model-level formatting. The data workbook, theme, and DAX measures are in [`dashboard/powerbi/`](dashboard/powerbi/).
+
 ## Repository structure
 ```
 ├── data/credit_card_default.csv      # UCI data converted from .xls to .csv

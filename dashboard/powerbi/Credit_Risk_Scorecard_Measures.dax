@@ -1,0 +1,26 @@
+// DAX measures for the Credit Risk Scorecard report. Create each one with New measure.
+
+Grade E Default Rate =
+    CALCULATE ( MAX ( credit_grades[Default rate] ), credit_grades[Grade] = "Grade E" )
+
+Grade A Default Rate =
+    CALCULATE ( MAX ( credit_grades[Default rate] ), credit_grades[Grade] = "Grade A" )
+
+Grade E vs A (x) =
+    DIVIDE ( [Grade E Default Rate], [Grade A Default Rate] )
+
+Total Expected Loss (NT$ m) =
+    SUM ( credit_grades[Expected loss (NT$ m)] )
+
+Baseline Loss =
+    CALCULATE ( SUM ( credit_stress[Expected loss (NT$ m)] ), credit_stress[Scenario] = "1. Baseline" )
+
+Severe Loss =
+    CALCULATE ( SUM ( credit_stress[Expected loss (NT$ m)] ), credit_stress[Scenario] = "3. Severe" )
+
+Severe Stress Uplift =
+    DIVIDE ( [Severe Loss], [Baseline Loss] ) - 1
+
+Features In Scorecard =
+    CALCULATE ( COUNTROWS ( credit_information_value ), credit_information_value[Status] = "in scorecard" )
+
