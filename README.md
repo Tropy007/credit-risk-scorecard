@@ -54,12 +54,28 @@ The packaged workbook is [`dashboard/Credit_Risk_Scorecard_Dashboard.twbx`](dash
 
 The same analysis rebuilt in the Power BI service on its own semantic model: DAX measures for the Grade E vs Grade A default ratio, total expected loss, and the severe-stress loss uplift, plus model-level formatting. The data workbook, theme, and DAX measures are in [`dashboard/powerbi/`](dashboard/powerbi/).
 
+## R version
+
+[`R/credit_risk_scorecard.R`](R/credit_risk_scorecard.R) rebuilds the main steps in R with dplyr, `glm`, and ggplot2: features, weight-of-evidence binning, logistic regression, points, risk grades, and the 520 cutoff. It uses the same 70/30 split as the notebook ([`data/train_ids.csv`](data/train_ids.csv)), so the results can be compared directly.
+
+| Hold-out sample | Python | R |
+|---|---|---|
+| Gini | 0.492 | 0.492 |
+| KS | 0.398 | 0.398 |
+| Accounts approved at 520+ | 71.8% | 71.6% |
+| Default rate of approved accounts | 12.6% | 12.6% |
+
+The result depends somewhat on the split: over 20 random splits the Gini averaged 0.51 in both versions, ranging from about 0.48 to 0.55. In the R model summary, balance trend and utilization are not statistically significant once the delinquency features are included.
+
+![Default rate by risk grade](images/r/default_rate_by_grade.png)
+
 ## Repository structure
 ```
 ├── data/credit_card_default.csv      # UCI data converted from .xls to .csv
 ├── notebooks/credit_risk_scorecard.ipynb
 ├── src/scorecard.py                  # binning, WoE/IV, scorecard, metrics, PSI, expected loss, stress scenarios
 ├── tests/test_scorecard.py           # 9 unit tests
+├── R/credit_risk_scorecard.R          # R version (dplyr, glm, ggplot2)
 └── images/
 ```
 
@@ -68,6 +84,7 @@ The same analysis rebuilt in the Power BI service on its own semantic model: DAX
 pip install -r requirements.txt
 pytest tests
 jupyter notebook notebooks/credit_risk_scorecard.ipynb
+Rscript R/credit_risk_scorecard.R      # R version; needs dplyr and ggplot2
 ```
 
 ## Limitations
